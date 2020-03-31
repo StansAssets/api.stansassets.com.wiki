@@ -1,5 +1,8 @@
 # Welcome to Stan's Assets Scripting Reference!
-The scripting reference is organized according to the available plugins. You can find plugins list as well as useful resources link below:
+The scripting reference is organized according to the available plugins. You can find plugins list as well as useful resources links below.
+
+At Stan's Assets, we make Plugins, SDKs,  Games, VR &AR  Applications. Do not hesitate do get in touch, whether you have a question, want to build something or just to say hi :)  
+[Website](https://stansassets.com/#contacts) | [LinkedIn](https://www.linkedin.com/in/lacost/) | [Youtube](https://www.youtube.com/user/stansassets/videos) | [Github](https://github.com/StansAssets) | [AssetStore](https://assetstore.unity.com/publishers/2256)
 
 ### Foundation Library
 Foundation lib is a free open source product that contains lots of useful APIs, Utilities and Extension methods. We do not provide any articles or tutorials for these plugins. But we do try to keep every public API documented and self-explanatory.
@@ -19,3 +22,7 @@ The plugin also comes with advanced post-processing (no more altering XCode proj
 
 [API Reference](https://api.stansassets.com/ios-native/SA.iOS.AdSupport.html) | [Get From The Asset Store](https://assetstore.unity.com/packages/tools/integration/ios-native-pro-119175) | [Tutorials & Documentation](https://github.com/StansAssets/com.stansassets.ios-native/wiki) | [Forum](https://forum.unity.com/threads/introducing-ios-native-pro.535120/)
 
+### Android Native Pro
+The Android plugin follows the same principles as the iOS plugin above. Tons of features, mimics Google official API, modular structure, advanced post-processing. But on top of that, we ultimately realize how hard it is to manage even a few 3rd party android plugins in the project.  That's why we put a lot of effort to make your life simpler. The plugin won't mess with your main `AndroidManifest.xml`, it can work out of the box as well as relay on [unity-jar-resolver](https://github.com/googlesamples/unity-jar-resolver), all plugin files are inside one folder to keep your project clean and organized and a lot more!
+
+[API Reference](https://api.stansassets.com/android-native/SA.Android.App.html) | [Get From The Asset Store](https://assetstore.unity.com/packages/tools/integration/android-native-pro-125691) | [Tutorials & Documentation](https://github.com/StansAssets/com.stansassets.android-native/wiki) | [Forum](https://forum.unity.com/threads/released-android-native-pro.551020/)
