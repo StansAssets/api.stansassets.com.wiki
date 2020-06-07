@@ -22,7 +22,7 @@ The static site will be hoster from the `master` branch /  `master` branch **doc
 
 #### Subdomain set up
 You can also set up a custom domain for your Github website. The [stansassets.com](https://stansassets.com) is registered on GoDaddy so I only had to make few simple steps:
-* In repository Options - set custom subdomain to `api.stansassets.com`
+* In repository Options - set a custom subdomain to `api.stansassets.com`
 * Add domain `CNAME` record: `api / stansassets.github.io`
 
 
