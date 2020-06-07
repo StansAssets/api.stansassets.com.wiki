@@ -1,28 +1,79 @@
-# Welcome to Stan's Assets Scripting Reference!
-The scripting reference is organized according to the available plugins. You can find plugins list as well as useful resources links below.
+This repository is used to support [Stan's Assets API](http://api.stansassets.com/) website.
 
-At Stan's Assets, we make Plugins, SDKs,  Games, VR &AR  Applications. Do not hesitate do get in touch, whether you have a question, want to build something or just to say hi :)  
-[Website](https://stansassets.com/#contacts) | [LinkedIn](https://www.linkedin.com/in/lacost/) | [Youtube](https://www.youtube.com/user/stansassets/videos) | [Github](https://github.com/StansAssets) | [AssetStore](https://assetstore.unity.com/publishers/2256)
+This is awesome how may great open source and free products are available for fellow developers. I would like to share how we built an automated [API Reference](http://api.stansassets.com/) website for our Unity products using DocFx + GitHub Pages + GitHub Actions that is fully automated and costs **$0** to maintain and support! 
 
-### Foundation Library
-Foundation lib is a free open source product that contains lots of useful APIs, Utilities and Extension methods. We do not provide any articles or tutorials for these plugins. But we do try to keep every public API documented and self-explanatory.
+## How it works
+* The DocFix is used to generate static websites from the C# source code.
+* Generated website is hosted with GitHub Pages
+* Every time we commit something to our products master branch that is touching C# the website will be regenerated and re-deployed. 
 
-[API Reference](https://api.stansassets.com/foundation/StansAssets.Foundation.html) | [Get From Github](https://github.com/StansAssets/com.stansassets.foundation)
+If you are interested I will explain how that was made step by step below.
+Let's start with a quick walkthrough of the free/open-source products I used.
 
-### Ultimate Mobile Pro
-This is a bundle that contains [Stan's Assets](https://stansassets.com/) best mobile native plugins inside wrapped with powerful unified API. Our goal is to cover all your native feature needs for Mobile development with [Unity](https://assetstore.unity.com/top-assets/top-new?aid=1101l4aUM). 
-If you miss something, never hesitate to get [in touch](https://stansassets.com/#contacts) with us.
+### DocFx
+* [Getting Starged Guide](https://dotnet.github.io/docfx/tutorial/docfx_getting_started.html)
+* [Themes](https://dotnet.github.io/docfx/templates-and-plugins/templates-dashboard.html)
 
-[API Reference](https://api.stansassets.com/ultimate-mobile/SA.CrossPlatform.Advertisement.html) | [Get From The Asset Store](https://assetstore.unity.com/packages/tools/integration/ultimate-mobile-pro-130345) | [Tutorials & Documentation](https://github.com/StansAssets/com.stansassets.ultimate-mobile/wiki) | [Forum](https://forum.unity.com/threads/released-ultimate-mobile-pro.571465/)
+Other nice looking static websites powered by DocFx
+* Testify [Git repo](https://github.com/wekempf/testify) | [Website](http://wekempf.github.io/testify/)
 
-### IOS Native Pro
-The plugin gives you an ability to directly use `iOS` and `watchOS` API, to make your application feel more natural and friendly for the users. It contains all kinds of native APIs for the iOS platform you can think of and even more :). We do not want you to learn "another 3rd party plugin" API, that's why per our [API Convention](https://github.com/StansAssets/com.stansassets.ios-native/wiki#api-convention) plugin API is mirroring the Apple official `Objective-C` API in a `CSharp-ish` manner. 
+### Github pages
+The static site will be hoster from the `master` branch /  `master` branch **docs** folder / `gh-pages` branch (whatever you prefer in your repository settings.)
 
-The plugin also comes with advanced post-processing (no more altering XCode project after the build) and fully modular structure (allows you to include in the build things you are using.) 
+#### Subdomain set up
+You can also set up a custom domain for your Github website. The [stansassets.com](https://stansassets.com) is registered on GoDaddy so I only had to make few simple steps:
+* In repository Options - set custom subdomain to `api.stansassets.com`
+* Add domain `CNAME` record: `api / stansassets.github.io`
 
-[API Reference](https://api.stansassets.com/ios-native/SA.iOS.AdSupport.html) | [Get From The Asset Store](https://assetstore.unity.com/packages/tools/integration/ios-native-pro-119175) | [Tutorials & Documentation](https://github.com/StansAssets/com.stansassets.ios-native/wiki) | [Forum](https://forum.unity.com/threads/introducing-ios-native-pro.535120/)
 
-### Android Native Pro
-The Android plugin follows the same principles as the iOS plugin above. Tons of features, mimics Google official API, modular structure, advanced post-processing. But on top of that, we ultimately realize how hard it is to manage even a few 3rd party android plugins in the project.  That's why we put a lot of effort to make your life simpler. The plugin won't mess with your main `AndroidManifest.xml`, it can work out of the box as well as relay on [unity-jar-resolver](https://github.com/googlesamples/unity-jar-resolver), all plugin files are inside one folder to keep your project clean and organized and a lot more!
+#### Few related tutorials
+* [How to Use a GoDaddy Custom Subdomain with GitHub Pages Hosting](https://medium.com/@SeloSlav/how-to-use-a-godaddy-custom-subdomain-with-github-pages-hosting-fbac17f36f9d)
+* [Using custom domain for GitHub pages](https://medium.com/@hossainkhan/using-custom-domain-for-github-pages-86b303d3918a)
+* [Does GitHub Pages Support HTTPS for www and @ subdomains?](https://github.community/t5/GitHub-Pages/Does-GitHub-Pages-Support-HTTPS-for-www-and-subdomains/td-p/7116)
 
-[API Reference](https://api.stansassets.com/android-native/SA.Android.App.html) | [Get From The Asset Store](https://assetstore.unity.com/packages/tools/integration/android-native-pro-125691) | [Tutorials & Documentation](https://github.com/StansAssets/com.stansassets.android-native/wiki) | [Forum](https://forum.unity.com/threads/released-android-native-pro.551020/)
+### GitHub Actions
+GitHub Actions is a CD /CI tools that kick off workflows with GitHub events like push, issue creation, or a new release. You can read more about it [here](https://github.com/features/actions)
+
+## The Setup
+Now let's finally talk about setting things up. 
+
+### DocFx Setup
+First, you need to configuration [docfx.json](https://github.com/StansAssets/api.stansassets.com/blob/master/docfx-project/docfx.json) to set up your website menu, and show do DocFX where is the source code located you would like to generate documentation for. You can also set up ignore rules etc.
+I was incredibly surprised when it just worked with the basic set up. But to be completely honest I did spend a few days reading manuals and going though examples before I was able to shape it up to the point where I 100% happy with that.
+
+#### Theme.
+Since I am making Unity related products I wasn't the website to look similar to well known and loved [Unity API Reference](https://docs.unity3d.com/ScriptReference/) and to my luck, the DocFx already provided a [UnityFX](https://github.com/code-beans/UnityFX) template that looks super similar. You can also check out other [available templates](https://dotnet.github.io/docfx/templates-and-plugins/templates-dashboard.html) as well as make [your own](https://dotnet.github.io/docfx/tutorial/howto_create_custom_template.html).
+The template setup was incredibly simple as well. All I had to do is:
+* clone template repo and place it under `templates/unity` folder.
+* updated `docfx.json` with `"template": ["default", "templates/unity"]`
+
+I was pretty much happy with the way theme looks out of the box, but probably made few minor changes to my liking.  That is also very straight forward since all the theme files are open source.
+
+#### Documentation chapter home
+The next thing I wanted is for each chapter to have the **home** page. Where I can explain a little bit about the products while having a documentation table of content on aside. That took a while, and DocFx still throws some warnings about my solutions, but hey... it works and I haven't found a better way to do it.
+My solution was to update tol.yml as follows:
+
+```yaml
+- name: Foundation Lib
+  href: foundation
+- name: Ultimate Mobile
+  href: ultimate-mobile
+- name: iOS Native
+  href: ios-native
+- name: Android Native
+  href: android-native
+```
+Not the `foundation/` - that's important, even those DocFx complains.
+And place `index.md` file to a correspondent folder, for example: `docfx-project/foundation/index.md`
+
+#### Website Icon
+That was the easiest thing to figure out :) To replace the website `favicon.ico` I just placed one into the docfx project folder root `docfx-project/favicon.ico`
+And to set the header icon I placed the one I want to use into `images/logo_rect_blue.png` and updated template nav bar to use it `docfx-project/templates/unity/partials/navbar.tmpl.partial`
+```html
+<img id="logo" src="{{_rel}}images/logo_rect_blue.png" height="46" width="46" alt="{{_appName}}" >
+```
+## GitHub Actions setup
+Of course, I do not want to update this website by hand all the time. I would like the CD / CI magic to do that for me. But let's talk about that in another article, since this one is big enough already.
+
+Also as you probably saw already, but the repository for [api.stansassets.com](https://github.com/StansAssets/api.stansassets.com) is open, so feel free to check it out. 
+Thanks!
