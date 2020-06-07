@@ -11,7 +11,7 @@ If you are interested I will explain how that was made step by step below.
 Let's start with a quick walkthrough of the free/open-source products I used.
 
 ### DocFx
-* [Getting Starged Guide](https://dotnet.github.io/docfx/tutorial/docfx_getting_started.html)
+* [Getting Started Guide](https://dotnet.github.io/docfx/tutorial/docfx_getting_started.html)
 * [Themes](https://dotnet.github.io/docfx/templates-and-plugins/templates-dashboard.html)
 
 Other nice looking static websites powered by DocFx
